@@ -1,3 +1,7 @@
+# 9.0.5
+
+- Fix images being normalized and sharpened by default. Both were applied even when `normalize` and `sharpen` were `false`, which changed the colors and contrast of every output image
+
 # 9.0.0
 
 - Update minimatch to 11.0.4
