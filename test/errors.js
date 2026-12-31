@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert'
+import { stripVTControlCharacters } from 'node:util'
 import responsive from '../lib/index.js'
 import { makeFile } from './helpers.js'
 
@@ -229,6 +230,14 @@ describe('gulp-responsive', () => {
 
       stream.on('error', err => {
         assert(/File `unsupported.png`/.test(err.message))
+        // gulp relies on these to report plugin errors
+        assert.strictEqual(err.plugin, '@localnerve/gulp-responsive')
+        assert.strictEqual(err.showStack, true)
+        const report = stripVTControlCharacters(err.toString())
+        assert(report.startsWith(
+          'Error in plugin "@localnerve/gulp-responsive"\nMessage:\n    File `unsupported.png`'
+        ))
+        assert(/\nStack:\n[\s\S]+\n\s+at /.test(report))
         cb()
       })
 

@@ -5,6 +5,5 @@ jsconfig.json
 examples
 test
 coverage
-.c8rc.json
 History.md
 eslint.config.js
