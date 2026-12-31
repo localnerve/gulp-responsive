@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert'
 import path from 'node:path'
+import { finished } from 'node:stream/promises'
+import { stripVTControlCharacters } from 'node:util'
 import responsive from '../lib/index.js'
 import { makeFile, assertFile } from './helpers.js'
 
@@ -382,6 +384,20 @@ describe('gulp-responsive', () => {
     stream.write(file)
     stream.end()
     return result
+  })
+
+  it('should log creation statistics', async t => {
+    const log = t.mock.method(console, 'log', () => {})
+    const stream = responsive([{ name: '*.png' }])
+
+    stream.resume()
+    stream.write(makeFile('gulp.png'))
+    stream.write(makeFile('other.png', 'gulp.png'))
+    stream.end()
+    await finished(stream)
+
+    const output = stripVTControlCharacters(log.mock.calls.at(-1).arguments[0])
+    assert(output.endsWith('Created 2 images (matched 2 of 2 images)'), output)
   })
 
   it('should call postprocess when specified', () => {

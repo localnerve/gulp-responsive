@@ -1,3 +1,10 @@
+# 10.0.0
+
+- Update Node requirement: ">=22.24.0"
+- Remove plugin-error from dependencies. Emitted errors keep `plugin`, `showStack`, and formatted `toString()`, but no longer copy custom properties from a wrapped error (see `cause`)
+- Replace c8 with native Node.js test coverage
+- Fix the garbled end-of-run statistics message
+
 # 9.0.0
 
 - Update minimatch to 11.0.4
