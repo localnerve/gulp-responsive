@@ -1,7 +1,7 @@
 name: Deploy
 on:
   push:
-    branches: [ public-package ]
+    branches: [ v9 ]
 
 jobs:
   deploy:
@@ -22,4 +22,5 @@ jobs:
         run: npm run lint && npm test
       - name: Publish
         if: ${{ success() }}
-        run: npm publish --access public
+        # Keep 'latest' on the newest major. npm rejects 'v9' as a tag name, it reads as a version range
+        run: npm publish --access public --tag v9-latest
