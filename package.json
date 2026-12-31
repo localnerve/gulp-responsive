@@ -62,7 +62,7 @@
     }
   ],
   "dependencies": {
-    "minimatch": "^11.0.21",
+    "minimatch": "^11.0.31",
     "plugin-error": "^2.0.1",
     "rename": "^1.0.4",
     "sharp": "^0.35.6",
@@ -76,7 +76,7 @@
     "globals": "^17.15.1"
   },
   "overrides": {
-    "minimatch": "^11.0.21",
-    "glob": "^15.0.9"
+    "minimatch": "^11.0.31",
+    "glob": "^15.0.20"
   }
 }
