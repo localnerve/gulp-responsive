@@ -1,3 +1,7 @@
+# 10.0.1
+
+- Fix images being normalized and sharpened by default. Both were applied even when `normalize` and `sharpen` were `false`, which changed the colors and contrast of every output image
+
 # 10.0.0
 
 - Update Node requirement: ">=22.24.0"
